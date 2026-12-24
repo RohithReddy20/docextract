@@ -62,7 +62,7 @@ _EVALUATOR = None
 def score_case(case: dict, evaluation: Path, results: Path, pipeline: str, details: Path | None) -> dict:
     """One case's row: the official evaluator over its saved result (an empty prediction if none)."""
     global _EVALUATOR
-    evaluator = _EVALUATOR = _EVALUATOR or ExtractEvaluator()
+    evaluator = _EVALUATOR = _EVALUATOR or ExtractEvaluator(auxiliary_metrics=True)
     now = datetime.now(UTC)
     test_case = load_case(evaluation / case["test_json"])
     row = {"id": case["id"], "split": case["split"], "result": "missing"}
@@ -112,6 +112,7 @@ def score_case(case: dict, evaluation: Path, results: Path, pipeline: str, detai
         metric.metric_name.removeprefix("field_accuracy_"): metric.value
         for metric in evaluated.diagnostic_metrics or []
         if metric.metric_name.startswith("field_accuracy_")
+        and not metric.metric_name.endswith(("@30m", "@3h"))
     }
     counts = {metric.metric_name: metric.metadata or {} for metric in evaluated.metrics}
     cells = counts.get("extract_unified_value_f1", {})

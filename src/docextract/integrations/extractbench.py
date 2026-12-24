@@ -19,8 +19,8 @@ from docextract.geometry import envelope, normalized_coco
 from docextract.planning import BindingPlan
 from docextract.schema import parts
 
-EXTRACTBENCH_COMMIT = "0e7647997211867060a645ac82deb9f7bc4a3b3f"
-DATASET_REVISION = "51bf3a03eb7feeaef8952be1fc2fc7f924ee72dc"
+EXTRACTBENCH_COMMIT = "09a83a2f010123c9f4b34d89520a625f2c1b8308"
+DATASET_REVISION = "d56cdd69b8baa247d18b6db592309cdb7e3dadfd"
 
 
 def benchmark_path(pointer: str, data: dict) -> str:

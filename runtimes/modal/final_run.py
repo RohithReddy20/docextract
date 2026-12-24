@@ -139,8 +139,8 @@ cpu_image = with_project(
     .apt_install("git")
     .uv_pip_install(
         "llama-extract-bench @ git+https://github.com/run-llama/ExtractBench.git"
-        "@0e7647997211867060a645ac82deb9f7bc4a3b3f",
-        "parse-bench==1.0.4",
+        "@09a83a2f010123c9f4b34d89520a625f2c1b8308",
+        "parse-bench==1.0.7",
         "jsonschema>=4.23.0,<5",
         "pydantic>=2.11.9,<3",
         "pypdfium2==4.30.0",

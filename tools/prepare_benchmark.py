@@ -10,7 +10,7 @@ from urllib.request import urlopen
 from docextract.contracts import save_json
 
 DATASET = "llamaindex/ExtractBench"
-REVISION = "51bf3a03eb7feeaef8952be1fc2fc7f924ee72dc"
+REVISION = "d56cdd69b8baa247d18b6db592309cdb7e3dadfd"
 
 
 def sha256(path: Path) -> str:

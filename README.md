@@ -138,6 +138,8 @@ or rejected generation raises and retains its journal; rerun with the same works
 
 ## Tests and official benchmark integration
 
+For the timed 27B run, see [the Colab driver and provider](docs/official-27b.md).
+
 ```sh
 uv run python -m pytest -q
 uv run python -m ruff check .
@@ -149,7 +151,7 @@ uv run --extra benchmark python -m docextract project-extractbench \
 
 The first test command skips the optional official integration module when the extra is absent.
 The `--extra benchmark` test run executes it against the exact ExtractBench Git commit and
-`parse-bench==1.0.4` in `uv.lock`. It tests the actual provider registry and scorer, authored evidence
+`parse-bench==1.0.7` in `uv.lock`. It tests the actual provider registry and scorer, authored evidence
 geometry, duplicate-row recall, saved raw-result round trips and normalization without source I/O.
 No runner/provider SDK extras, paid APIs, datasets or model weights are needed.
 
@@ -167,7 +169,7 @@ raise rather than silently changing names.
 
 ## Dataset preparation stays remote
 
-The dataset revision is pinned to `51bf3a03eb7feeaef8952be1fc2fc7f924ee72dc`; reference code commits are
+The dataset revision is pinned to `d56cdd69b8baa247d18b6db592309cdb7e3dadfd`; reference code commits are
 in `manifests/references.json`. Local metadata inspection needs no dataset download:
 
 ```sh

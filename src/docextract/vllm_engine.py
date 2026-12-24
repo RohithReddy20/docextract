@@ -7,6 +7,7 @@ messages, so prompt construction is identical across engines.
 from __future__ import annotations
 
 import os
+import sys
 import time
 from collections import deque
 from pathlib import Path
@@ -32,7 +33,13 @@ def require_remote() -> str:
         return "modal"
     if os.environ.get("COLAB_RELEASE_TAG") and Path("/content").is_dir():
         return "colab"
-    raise RemoteOnlyError("Model downloads and execution are permitted only on Kaggle, Modal or Colab")
+    if (
+        os.environ.get("DOCEXTRACT_RENTED_GPU") == "1"
+        and sys.platform == "linux"
+        and Path("/dev/nvidia0").is_char_device()
+    ):
+        return "rented"
+    raise RemoteOnlyError("Model execution requires Kaggle, Modal, Colab or an opted-in Linux GPU host")
 
 
 # Host memory a preprocessed page image takes while its request is admitted: 64 whole-document

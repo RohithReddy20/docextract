@@ -17,7 +17,7 @@ from docextract.parsing.pdfium import PDFIUM_LOCK, PdfiumParser
 from docextract.planning import object_arrays, scalar_leaves
 from docextract.schema import Schema
 
-REVISION = "51bf3a03eb7feeaef8952be1fc2fc7f924ee72dc"
+REVISION = "d56cdd69b8baa247d18b6db592309cdb7e3dadfd"
 
 
 def counted(value) -> tuple[int, int]:

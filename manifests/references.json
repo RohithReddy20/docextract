@@ -7,12 +7,13 @@
   },
   "extractbench": {
     "repository": "https://github.com/run-llama/ExtractBench",
-    "commit": "0e7647997211867060a645ac82deb9f7bc4a3b3f",
-    "parse_bench_version": "1.0.4"
+    "commit": "09a83a2f010123c9f4b34d89520a625f2c1b8308",
+    "provider_base": "f1479c7265a355e7b4e109f6564023103c739658",
+    "parse_bench_version": "1.0.7"
   },
   "dataset": {
     "repository": "llamaindex/ExtractBench",
-    "revision": "51bf3a03eb7feeaef8952be1fc2fc7f924ee72dc",
+    "revision": "d56cdd69b8baa247d18b6db592309cdb7e3dadfd",
     "local_data_downloaded": false
   },
   "models": {

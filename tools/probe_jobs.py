@@ -13,13 +13,6 @@ import argparse
 import json
 from pathlib import Path
 
-from extract_bench.inference.providers.extract.direct_model_utils import (
-    DEFAULT_SYSTEM_PROMPT,
-    DEFAULT_USER_INSTRUCTION,
-    add_additional_properties_false,
-    promote_repeated_structure,
-)
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -61,11 +54,17 @@ def dataset_pdfs(data: Path, packet: str) -> dict[str, str]:
 
 
 def build(config: dict, data: Path) -> list[dict]:
+    from extract_bench.inference.providers.extract.direct_model_utils import (
+        DEFAULT_SYSTEM_PROMPT,
+        DEFAULT_USER_INSTRUCTION,
+        add_additional_properties_false,
+    )
+
     jobs = []
     sources = dataset_pdfs(data, config["packet"])
     for case_id in config["ids"]:
         schema = json.loads((data / f"{case_id}.schema.json").read_text())
-        prepared = add_additional_properties_false(promote_repeated_structure(schema))
+        prepared = add_additional_properties_false(schema)
         for method in config["methods"]:
             if method.get("ids") and case_id not in method["ids"]:
                 continue  # a method may be limited to some of the documents
