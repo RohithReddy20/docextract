@@ -258,6 +258,12 @@ def _blank_page():
     return Image.new("RGB", (256, 256), "white")
 
 
+# docTR moves all pages of a call to the GPU before it looks at the first (12 MiB each), and then all
+# words it found on them (48 KiB each), so a long dense scan needed gigabytes. Its detection network takes
+# two pages at a time anyway, so reading two at a time finds the same words.
+PAGES_AT_ONCE = 2
+
+
 class DoctrRecognizer:
     """docTR (Apache-2.0) detection + recognition; loads weights, so remote workers only."""
 
@@ -274,7 +280,9 @@ class DoctrRecognizer:
         self.cudnn = True
         if str(device).startswith("cuda"):
             try:
-                self.read([_blank_page()])
+                # As many pages as are ever read at once: later reads need no more GPU memory than this one,
+                # and PyTorch keeps it cached in this process once the model's process has filled the card.
+                self.read([_blank_page()] * PAGES_AT_ONCE)
             except RuntimeError as error:
                 if "CUDNN" not in str(error).upper():
                     raise
@@ -291,6 +299,10 @@ class DoctrRecognizer:
         return read_upright(self.read, images)
 
     def read(self, images: list) -> list[list[dict]]:
+        starts = range(0, len(images), PAGES_AT_ONCE)
+        return [page for start in starts for page in self._read(images[start : start + PAGES_AT_ONCE])]
+
+    def _read(self, images: list) -> list[list[dict]]:
         import numpy
         import torch
 

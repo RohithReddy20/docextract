@@ -115,6 +115,15 @@
         "00c2eedc346f2f90",
         "d8965e141ae0c3b6"
       ]
+    },
+    {
+      "note": "First run of all 370 documents: two scans that failed in it and their clean versions, whose logs and repeated rows were examined to find the causes",
+      "cases": [
+        "57152ea05aa844ef",
+        "b5bb0f3ccbfd532f",
+        "d63573d04bf2eaa8",
+        "2f06ff994242dca4"
+      ]
     }
   ]
 }

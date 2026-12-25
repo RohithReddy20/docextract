@@ -1062,6 +1062,8 @@ def _answer(
         return partial, [(label, generation, False)], task
     prepared = prepare_schema(schema)
     rows = split_schema(prepared, tables)
+    # The text that requests for pages show. How a table is read still follows the PDF's own text.
+    shown = recognized_texts(snapshot, texts) if texts and ocr_text else texts
     images = render_page_images(document, store / snapshot.snapshot_id / f"dpi-{dpi}", dpi)
     bare = [index for index in range(len(images)) if not texts or len(texts[index].strip()) < 200]
     if bare and dpi < SCAN_PAGE_DPI:
@@ -1124,7 +1126,7 @@ def _answer(
             except Pending as waiting:
                 pending.extend(waiting.task_ids)
         try:
-            records, more = _read_on(tables[0], rows, done, start, images, texts, backend, span)
+            records, more = _read_on(tables[0], rows, done, start, images, shown, backend, span)
             steps += more
         except Pending as waiting:
             pending.extend(waiting.task_ids)
@@ -1133,7 +1135,7 @@ def _answer(
         data[tables[0]] = records
         return data, steps, task
     for index, image in enumerate(images):
-        own = (texts[index],) if texts else ()
+        own = (shown[index],) if texts else ()
         cap = page_output_cap(texts[index]) if texts else None
         # A page cut off at its text-sized cap (its table may be an image) is asked again uncapped.
         for limit in (cap, None) if cap else (None,):
@@ -1334,8 +1336,8 @@ def extract_oneshot(
 ):
     """Extract a whole document in one request: every page image, the native text layer and the full
     schema; the answer is typed to the schema and its printed values are located for evidence. With
-    `ocr_text`, whole-document requests show a scanned page's OCR lines as its text (on 24 scanned
-    documents 0.911 -> 0.926; page-by-page reading keeps the PDF's own text, untested with OCR).
+    `ocr_text`, requests show a scanned page's OCR lines as its text (on 24 scanned documents 0.911 ->
+    0.926, measured with whole-document requests; not measured for requests that show single pages).
 
     A request too long for the model's window is retried with smaller images (two thirds of the
     resolution, down to 72 DPI). An answer cut off at the output limit while writing a top-level list
