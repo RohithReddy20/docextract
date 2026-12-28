@@ -35,7 +35,16 @@ from docparse. Target benchmark: [ExtractBench](https://github.com/run-llama/Ext
 - **Measured about ExtractBench** ([workload](manifests/workload-inventory.json)): 24% of its 4,869
   pages have no text layer and 130 of 370 documents are entirely image-only; schemas reach ~158K
   tokens (56 documents exceed 12K); 20 long documents hold most of the answer volume.
-- **ExtractBench, full benchmark with Qwen3.8-27B (FP8, one Colab G4):** value F1 **0.959** over
+- **ExtractBench, timed full run with Qwen3.8-27B (FP8), December 2026:** value F1 **0.966** over all
+  370 documents (short 0.970, medium 0.962, long 0.935), word-level grounding F1 0.553 and page-level
+  0.682, through ExtractBench's own runner and scorer ([how it runs](docs/official-27b.md)). The
+  leaderboard's one-shot run of the same model scores 0.907 (long documents 0.396). Every document
+  finished within 30 minutes; the run took 9 hours 16 minutes on one 96 GB RTX PRO 6000. No document
+  was new to the project by then; the 110 that were neither examined nor used in smaller development
+  tests score 0.979. This was the second timed run, after two scans failed in the first. Self-run, and
+  submitted to the leaderboard in
+  [run-llama/ExtractBench#305](https://github.com/run-llama/ExtractBench/pull/305), which is open.
+- **ExtractBench, untimed October run with Qwen3.8-27B (FP8, one Colab G4):** value F1 **0.959** over
   all 370 documents (short 0.967, medium 0.952, long 0.906; the 299 documents never looked at during
   development 0.961), grounded F1 0.500 and page F1 0.628, with the official evaluator. On
   ExtractBench's leaderboard (October 2026) that is about 4th of 50 systems (the top three score
